@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Ajay V | Developer & UI/UX Designer</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* animated gradient bg for hero */
+    .hero-bg {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #f1f5f9 100%);
+      position: relative;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* modern glass navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(100, 116, 139, 0.15);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.7rem;
+      background: linear-gradient(125deg, #0f2b3d, #256a7a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e293b;
+      transition: 0.25s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #1f7b8c;
+      transform: translateY(-2px);
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+      letter-spacing: -0.3px;
+      background: linear-gradient(120deg, #1e3a5f, #2c7a7b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: #2c7da0;
+      border-radius: 4px;
+    }
+
+    /* personal hero */
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-info {
+      flex: 2;
+    }
+
+    .hero-badge {
+      background: #d9f0f5;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1f6e7a;
+      margin-bottom: 1rem;
+    }
+
+    .name {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #0f2b3d, #2c6e6e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .role-tag {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #2c7da0;
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .role-tag span {
+      background: white;
+      padding: 4px 14px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-details p {
+      margin: 0.6rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .photo-frame {
+      flex: 1;
+      text-align: center;
+    }
+
+    .profile-img {
+      width: 260px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 40% 60% 35% 65% / 70% 40% 60% 30%;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
+      border: 4px solid white;
+      transition: transform 0.3s;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.02);
+    }
+
+    /* skill badges */
+    .skillset {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      background: #e6f2f7;
+      border-radius: 40px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Academics cards */
+    .academics-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+    }
+
+    .edu-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.6rem;
+      flex: 1;
+      min-width: 240px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+      border: 1px solid #e2edf2;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Internship + Certificate Row */
+    .intern-card {
+      background: linear-gradient(125deg, #ffffff, #f9fefc);
+      border-radius: 28px;
+      padding: 1.8rem;
+      margin-top: 1rem;
+      border: 1px solid #cbdde9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cert-demo {
+      max-width: 260px;
+      border-radius: 20px;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.2);
+      transition: 0.2s;
+    }
+
+    .btn-cert {
+      background: #1f6e7a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    /* projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+    }
+
+    .project-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 28px 38px -16px rgba(0, 0, 0, 0.2);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .project-content {
+      padding: 1.6rem;
+    }
+
+    .project-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      color: #2c3f4f;
+      margin: 0.8rem 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    footer {
+      background: #0f2a38;
+      color: #cbd5e1;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .contact-details p {
+        justify-content: center;
+      }
+
+      .section-title:after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .section-title {
+        display: block;
+        text-align: center;
+      }
+
+      .intern-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="nav-container">
+      <div class="logo">Ajay V | Dev & UI/UX</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#internship">Internship</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section with personal & photo -->
+    <section id="home" class="hero-bg" style="padding-top: 3rem;">
+      <div class="container">
+        <div class="hero-grid" data-aos="fade-up">
+          <div class="hero-info">
+            <div class="hero-badge"><i class="fas fa-code"></i> Available for opportunities</div>
+            <h1 class="name">Ajay V</h1>
+            <div class="role-tag">
+              <span><i class="fas fa-laptop-code"></i> Developer</span>
+              <span><i class="fas fa-paint-brush"></i> UI/UX Designer</span>
+            </div>
+            <p style="margin: 1rem 0 1.5rem 0; color: #2c4e6e;">BSc Computer Science (Final Year) | Passionate about AI,
+              Security & Human-Centric Design</p>
+            <div class="contact-details">
+              <p><i class="fas fa-map-marker-alt"></i> 965, Pillayar Kovil Street, Theppanandhal, Tiruvanamalai Dist -
+                606903</p>
+              <p><i class="fas fa-phone-alt"></i> 6381373309 | 6379217909</p>
+              <p><i class="fas fa-envelope"></i> venkat24ajay81@gmail.com</p>
+              <p><i class="fab fa-github"></i> github.com/soldier-soft/face_detection</p>
+              <p><i class="fab fa-linkedin"></i> linkedin.com/in/developer-ajay005</p>
+            </div>
+            <div class="skillset">
+              <span class="skill-pill">React.js</span>
+              <span class="skill-pill">Figma</span>
+              <span class="skill-pill">Python/Django</span>
+              <span class="skill-pill">TensorFlow</span>
+              <span class="skill-pill">Adobe XD</span>
+              <span class="skill-pill">UI/UX Prototyping</span>
+            </div>
+          </div>
+          <div class="photo-frame">
+            <!-- Enhanced profile image with stylish avatar but user can replace -->
+            <img class="profile-img" src="profile.jpeg" alt="Ajay V Profile"
+              onerror="this.src='https://ui-avatars.com/api/?background=1e5f6e&color=fff&rounded=true&size=260&bold=true&font-size=0.85&name=Ajay+V'">
+            <!-- professional photo: you can replace with actual image URL -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academics Section -->
+    <section id="academics">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-right">📖 Academic Journey</h2>
+        <div class="academics-cards" data-aos="fade-up">
+          <div class="edu-card">
+            <h3><i class="fas fa-graduation-cap"></i> BSc Computer Science (Final Year)</h3>
+            <div class="institute">Sunmuga Industries Arts and Science College, Tiruvannamalai</div>
+            <div class="year">2022 – 2026 | CGPA: 8.7 (till 5th sem)</div>
+          </div>
+          <div class="edu-card">
+            <h3>📘 HSC (12th Standard)</h3>
+            <div class="institute">Government Higher Secondary School, Vadamathimangalam</div>
+            <div class="year">Completed with 86%</div>
+          </div>
+          <div class="edu-card">
+            <h3>📚 SSLC (10th Standard)</h3>
+            <div class="institute">Sri Vijay Matriculation HSS, Vanakulam, Kanamangalam</div>
+            <div class="year">First Class with Distinction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internship + Certificate Section -->
+    <section id="internship">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-right">💼 Professional Internship</h2>
+        <div class="intern-card" data-aos="zoom-in">
+          <div>
+            <i class="fas fa-building" style="font-size: 2rem; color: #1f6e7a;"></i>
+            <h3 style="margin: 12px 0 6px;">UI/UX Design Intern</h3>
+            <p style="font-weight: 600;">Skill Intern Company, Bangalore</p>
+            <p>Duration: 3 Months (Remote + Onsite) | Completed full design lifecycle: user research, wireframing,
+              high-fidelity prototypes, and usability testing. Worked on 2 live projects improving user engagement by
+              34%.</p>
+            <p><i class="fas fa-certificate"></i> <strong>Certificate of Completion</strong> – Recognized for excellence
+              in design thinking & Figma mastery.</p>
+            <button class="btn-cert" id="viewCertBtn"><i class="fas fa-image"></i> View Certificate Demo</button>
+          </div>
+          <div>
+            <!-- Certificate demo image (professional mock certificate) -->
+            <img id="certImage" class="cert-demo" src="certificate.jpeg" alt="Certificate"
+              style="max-width: 280px;">
+            <p style="font-size: 0.75rem; margin-top: 10px;">*Official certificate sample (demo)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section: 4 detailed projects with unique images -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-right">🚀 Innovative Projects</h2>
+        <div class="projects-grid">
+          <!-- 1. Sign Tone -->
+          <div class="project-card" data-aos="flip-left">
+            <img class="project-img" src="https://placehold.co/600x420/2c7da0/white?text=Sign+Tone+ISL+AI+Avatar"
+              alt="Sign Language Project">
+            <div class="project-content">
+              <div class="project-title"><i class="fas fa-hands-helping"></i> Sign Tone</div>
+              <div class="project-desc">Deaf Companion System using TCN & HMM for Indian Sign Language. Two-way
+                communication bridge with Multilingual Interpreter and Avatar Module generating signs from speech.
+                Real-time recognition & synthesis.</div>
+              <span class="skill-pill">TCN</span> <span class="skill-pill">Python</span> <span class="skill-pill">Speech
+                Synthesis</span>
+            </div>
+          </div>
+          <!-- 2. Vehicle Authentication -->
+          <div class="project-card" data-aos="flip-left" data-aos-delay="100">
+            <img class="project-img" src="https://placehold.co/600x420/2a5f6e/white?text=ANPR+Vehicle+Security"
+              alt="License Plate Recognition">
+            <div class="project-content">
+              <div class="project-title"><i class="fas fa-car-side"></i> Vehicle Authentication</div>
+              <div class="project-desc">Enterprise-grade ANPR system using OpenCV, Tesseract OCR & MySQL. Achieved 95%+
+                accuracy, real-time monitoring via DroidCam, cross-sector site application, cost-effective security.
+              </div>
+              <span class="skill-pill">OpenCV</span> <span class="skill-pill">OCR</span> <span
+                class="skill-pill">MySQL</span>
+            </div>
+          </div>
+          <!-- 3. DeepFace Detection -->
+          <div class="project-card" data-aos="flip-left" data-aos-delay="200">
+            <img class="project-img" src="https://placehold.co/600x420/3b6e7e/white?text=Deepfake+rPPG+Detection"
+              alt="Deepfake Detection">
+            <div class="project-content">
+              <div class="project-title"><i class="fas fa-video"></i> DeepFace Detection (AIML)</div>
+              <div class="project-desc">Real-time deepfake detection framework leveraging rPPG (remote
+                photoplethysmography) signals. Analyzes biological synchronization across facial regions, DNN-based
+                classifier for robust video forensics.</div>
+              <span class="skill-pill">Deep Learning</span> <span class="skill-pill">rPPG</span> <span
+                class="skill-pill">OpenCV</span>
+            </div>
+          </div>
+          <!-- 4. Spy USB Monitoring -->
+          <div class="project-card" data-aos="flip-left" data-aos-delay="300">
+            <img class="project-img" src="https://placehold.co/600x420/1f5f6a/white?text=spyUSB+Cloud+Security"
+              alt="USB Security Framework">
+            <div class="project-content">
+              <div class="project-title"><i class="fas fa-shield-alt"></i> Spy USB Monitoring</div>
+              <div class="project-desc">Integrated DNN-based malware detection, CloudConceal encrypted backup,
+                tokenization data masking. Prevents covert data exfiltration, real-time API call analysis, ensures data
+                integrity.</div>
+              <span class="skill-pill">Cybersecurity</span> <span class="skill-pill">DNN</span> <span
+                class="skill-pill">Tokenization</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Design Touch -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">🤝 Let's Collaborate</h2>
+        <div
+          style="background: white; border-radius: 40px; padding: 2rem; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);"
+          data-aos="fade-up">
+          <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between;">
+            <div>
+              <i class="fas fa-palette" style="font-size: 2rem; color:#2c7da0;"></i>
+              <h3 style="margin: 10px 0;">UI/UX + Development</h3>
+              <p>Open for freelance, full-time roles & design collaborations.</p>
+              <p><i class="fas fa-phone-alt"></i> +91 6381373309 &nbsp;|&nbsp; +91 6379217909</p>
+              <p><i class="fab fa-linkedin"></i> linkedin.com/in/developer-ajay005</p>
+            </div>
+            <div>
+              <a href="mailto:venkat24ajay81@gmail.com"
+                style="background: #1f6e7a; padding: 12px 28px; border-radius: 40px; color: white; text-decoration: none; font-weight: 600;">Send
+                Message <i class="fas fa-paper-plane"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Ajay V — Developer & UI/UX Designer | Built with modern aesthetics & passion for tech & design</p>
+    <p style="margin-top: 8px;">📍 Theppanandhal, Tiruvanamalai, Tamil Nadu</p>
+  </footer>
+
+  <!-- AOS & certificate demo modal toggle -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 50 });
+
+    // Certificate demo image update to a more realistic certificate style (demonstration)
+    const certImg = document.getElementById('certImage');
+    const viewBtn = document.getElementById('viewCertBtn');
+    if (viewBtn) {
+      viewBtn.addEventListener('click', () => {
+        // change to a richer certificate demo representation
+        // optional popup effect
+        alert("🎓 Certificate of Completion: UI/UX Design at Skill Intern, Bangalore.");
+        window.open('certificate.jpeg', '_blank');
+      });
+    }
+    // also any additional smooth scrolls
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
