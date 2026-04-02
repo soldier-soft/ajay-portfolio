@@ -18,3 +18,10 @@ t=2026-04-02T20:14:45+0530 lvl=info msg="join connections" obj=join id=a26076e15
 t=2026-04-02T20:16:49+0530 lvl=info msg="join connections" obj=join id=d03b1dc22bf1 l=[::1]:8000 r=[2409:408d:1ecf:bf7c::20b:ff08]:49090
 t=2026-04-02T20:16:53+0530 lvl=info msg="join connections" obj=join id=90e904dbb34e l=[::1]:8000 r=[2409:408d:1ecf:bf7c::20b:ff08]:49090
 t=2026-04-02T20:17:56+0530 lvl=info msg="join connections" obj=join id=b98306fffb3c l=[::1]:8000 r=[2409:408d:3e9d:dda4:b8ea:85c9:bd62:6956]:56851
+t=2026-04-02T20:46:39+0530 lvl=info msg="command usage" msg="Flag --domain has been deprecated, use --url instead"
+t=2026-04-02T20:46:39+0530 lvl=info msg="no configuration paths supplied"
+t=2026-04-02T20:46:39+0530 lvl=info msg="using configuration at default config path" path=C:\\Users\\Elango\\AppData\\Local\\ngrok\\ngrok.yml
+t=2026-04-02T20:46:39+0530 lvl=info msg="open config file" path=C:\\Users\\Elango\\AppData\\Local\\ngrok\\ngrok.yml err=nil
+t=2026-04-02T20:46:39+0530 lvl=info msg="FIPS 140 mode" enabled=false
+t=2026-04-02T20:46:39+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+t=2026-04-02T20:46:44+0530 lvl=warn msg="failed to check for update" obj=updater err="Post \"https://update.ngrok-agent.com/check\": context deadline exceeded"
